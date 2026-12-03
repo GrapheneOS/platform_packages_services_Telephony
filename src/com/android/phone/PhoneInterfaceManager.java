@@ -2598,8 +2598,8 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
 
     private void sendEraseModemConfig() {
         int cmd = CMD_MODEM_REBOOT;
-        Throwable error = (Throwable) sendRequest(cmd, null);
-        if (DBG) log("eraseModemConfig:" + ' ' + (error == null ? "ok" : "fail"));
+        boolean success = sendRequest(cmd, null) instanceof Success;
+        if (DBG) log("eraseModemConfig:" + ' ' + (success ? "ok" : "fail"));
     }
 
     private void sendEraseDataInSharedPreferences() {
